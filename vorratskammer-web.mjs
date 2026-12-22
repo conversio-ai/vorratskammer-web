@@ -11483,11 +11483,6 @@ class BufferedChannelIterator {
     }
   }
 }
-class SendChannel {}
-function close$default(cause, $super) {
-  cause = cause === VOID ? null : cause;
-  return $super === VOID ? this.m1d(cause) : $super.m1d.call(this, cause);
-}
 class ReceiveChannel {}
 function cancel$default_1(cause, $super) {
   cause = cause === VOID ? null : cause;
@@ -11499,6 +11494,11 @@ function cancel$default_1(cause, $super) {
     tmp = $super.l10.call(this, cause);
   }
   return tmp;
+}
+class SendChannel {}
+function close$default(cause, $super) {
+  cause = cause === VOID ? null : cause;
+  return $super === VOID ? this.m1d(cause) : $super.m1d.call(this, cause);
 }
 class BufferedChannel {
   constructor(capacity, onUndeliveredElement) {
@@ -53829,7 +53829,7 @@ class Companion_73 {
 class AppContainer {
   constructor(db, speicher, einstellungen, uhr, absturzbericht) {
     uhr = uhr === VOID ? Companion_instance_87.h6b() : uhr;
-    absturzbericht = absturzbericht === VOID ? new Absturzbericht('0.1.0') : absturzbericht;
+    absturzbericht = absturzbericht === VOID ? new Absturzbericht('0.1.1') : absturzbericht;
     this.b4v_1 = db;
     this.c4v_1 = speicher;
     this.d4v_1 = einstellungen;
@@ -55737,6 +55737,10 @@ class Dialog$$inlined$run$1$4$1 {
   }
   k12() {
     this.x6j_1.close();
+  }
+}
+class Dialog$$inlined$run$1$5$1 {
+  k12() {
   }
 }
 class VerlassenFrage$$inlined$cache$1$2 {
@@ -100483,6 +100487,9 @@ function EinkaufRepository$schliesseEinkaufAb$slambda(this$0, $details) {
     return Unit_instance;
   }), 0);
 }
+function app_vorratskammer_data_EinkaufRepository$stableprop_getter() {
+  return app_vorratskammer_data_EinkaufRepository$stable;
+}
 var app_vorratskammer_data_Einstellungen_$serializer$stable;
 var app_vorratskammer_data_Einstellungen$stable;
 var app_vorratskammer_data_EinstellungenRepository$stable;
@@ -100669,6 +100676,9 @@ function EinstellungenRepository$setzeEinfuehrungGesehen$slambda($gesehen) {
     it.x5l(K_getInstance().f5l_1, $gesehen);
     return Unit_instance;
   }), 1);
+}
+function app_vorratskammer_data_EinstellungenRepository$stableprop_getter() {
+  return app_vorratskammer_data_EinstellungenRepository$stable;
 }
 var app_vorratskammer_data_LagerortEntity_$serializer$stable;
 var app_vorratskammer_data_LagerortEntity$stable;
@@ -100878,6 +100888,9 @@ function PlanRepository$beobachteWoche$slambda(this$0) {
   return constructCallableReference((l, r, $completion) => orPromise($completion, function *($completion) {
     return mitTiteln(this$0, l, r);
   }), 2);
+}
+function app_vorratskammer_data_PlanRepository$stableprop_getter() {
+  return app_vorratskammer_data_PlanRepository$stable;
 }
 var app_vorratskammer_data_RezeptRepository$stable;
 function jetzt_1($this) {
@@ -101266,6 +101279,9 @@ function RezeptRepository$alsModell$lambda(a, b) {
   var tmp$ret$2 = b.c5o_1;
   return compareValues(tmp, tmp$ret$2);
 }
+function app_vorratskammer_data_RezeptRepository$stableprop_getter() {
+  return app_vorratskammer_data_RezeptRepository$stable;
+}
 var app_vorratskammer_data_Sicherung_$serializer$stable;
 var app_vorratskammer_data_Sicherung$stable;
 var app_vorratskammer_data_SicherungRepository$stable;
@@ -101595,6 +101611,9 @@ function SicherungRepository$importiere$slambda($d, $s, this$0) {
     }
     return tmp;
   }), 0);
+}
+function app_vorratskammer_data_SicherungRepository$stableprop_getter() {
+  return app_vorratskammer_data_SicherungRepository$stable;
 }
 function ImportErgebnis_Ok_getInstance() {
   static_init_18();
@@ -102341,6 +102360,9 @@ function VorratRepository$legeStartdatenAn$slambda(this$0) {
     }
     return Unit_instance;
   }), 0);
+}
+function app_vorratskammer_data_VorratRepository$stableprop_getter() {
+  return app_vorratskammer_data_VorratRepository$stable;
 }
 function get_LEBENSMITTEL() {
   _init_properties_Bilder_kt__sfuu6k();
@@ -107444,7 +107466,7 @@ function Wurzel($composer, $changed) {
             if (l instanceof Offen) {
               $composer_0.r1r(-23861990);
               sourceInformation($composer_0, '135@5931L22');
-              App(l.j6b_1, get_navi(), get_melder(), $composer_0, app_vorratskammer_AppContainer$stableprop_getter() | app_vorratskammer_ui_Navi$stableprop_getter() << 3 | app_vorratskammer_ui_Melder$stableprop_getter() << 6);
+              App(l.j6b_1, get_navi(), get_melder(), $composer_0, app_vorratskammer_ui_Navi$stableprop_getter() << 3 | app_vorratskammer_ui_Melder$stableprop_getter() << 6);
               $composer_0.s1r();
             } else {
               $composer_0.r1r(-23887404);
@@ -108157,14 +108179,14 @@ function _init_properties_Start_kt__3f0umo() {
     properties_initialized_Start_kt_rgsamq = true;
     lage$delegate = mutableStateOf(Laedt_instance);
     scope = CoroutineScope(Dispatchers_getInstance().f19());
-    bericht = new Absturzbericht('0.1.0');
+    bericht = new Absturzbericht('0.1.1');
     melder = new Melder();
     navi = new Navi();
     app_vorratskammer_Lage_Laedt$stable = 0;
     app_vorratskammer_Lage_Installieren$stable = 0;
     app_vorratskammer_Lage_SchonOffen$stable = 0;
     app_vorratskammer_Lage_Fehler$stable = 0;
-    app_vorratskammer_Lage_Offen$stable = app_vorratskammer_AppContainer$stableprop_getter();
+    app_vorratskammer_Lage_Offen$stable = app_vorratskammer_domain_Verschluesselung$stableprop_getter() | app_vorratskammer_data_BarcodeRepository$stableprop_getter() | app_vorratskammer_data_RezeptSuche$stableprop_getter() | app_vorratskammer_data_SeitenLader$stableprop_getter() | app_vorratskammer_data_PlanRepository$stableprop_getter() | app_vorratskammer_data_RezeptRepository$stableprop_getter() | app_vorratskammer_data_SicherungRepository$stableprop_getter() | app_vorratskammer_data_EinkaufRepository$stableprop_getter() | app_vorratskammer_data_VorratRepository$stableprop_getter() | android_content_Context$stableprop_getter() | app_vorratskammer_absturz_Absturzbericht$stableprop_getter() | java_time_Clock$stableprop_getter() | app_vorratskammer_data_EinstellungenRepository$stableprop_getter() | app_vorratskammer_data_Speicher$stableprop_getter() | app_vorratskammer_data_VorratsDatenbank$stableprop_getter();
   }
 }
 function mainWrapper() {
@@ -108174,6 +108196,9 @@ var app_vorratskammer_absturz_Absturzbericht$stable;
 var Companion_instance_74;
 function Companion_getInstance_74() {
   return Companion_instance_74;
+}
+function app_vorratskammer_absturz_Absturzbericht$stableprop_getter() {
+  return app_vorratskammer_absturz_Absturzbericht$stable;
 }
 var app_vorratskammer_data_SpeicherFehler$stable;
 var app_vorratskammer_data_Speicher$stable;
@@ -108610,6 +108635,9 @@ function Speicher$schreibe$ref(p0) {
     return yield* p0.p6e(p0_0, p1, $completion);
   }), 2, 1, 49, 'schreibe', [p0]);
 }
+var app_vorratskammer_data_RezeptSuche$stable;
+var app_vorratskammer_data_SeitenLader$stable;
+var app_vorratskammer_data_BarcodeRepository$stable;
 function RezeptSuche$suche$lambda() {
   return Unit_instance;
 }
@@ -108765,6 +108793,15 @@ function BarcodeRepository$frage$slambda(this$0, $barcode) {
   return constructCallableReference(($this$withTimeout, $completion) => orPromise($completion, function *($completion) {
     return yield* $(this$0.y59_1('https://world.openfoodfacts.org/api/v2/product/' + $barcode + '?fields=product_name,brands', $completion), $completion);
   }), 1);
+}
+function app_vorratskammer_data_RezeptSuche$stableprop_getter() {
+  return app_vorratskammer_data_RezeptSuche$stable;
+}
+function app_vorratskammer_data_SeitenLader$stableprop_getter() {
+  return app_vorratskammer_data_SeitenLader$stable;
+}
+function app_vorratskammer_data_BarcodeRepository$stableprop_getter() {
+  return app_vorratskammer_data_BarcodeRepository$stable;
 }
 var app_vorratskammer_data_Tabellen$stable;
 var app_vorratskammer_data_VorratsDatenbank$stable;
@@ -109530,6 +109567,9 @@ function VorratsDatenbank$beobachte$slambda($f, this$0) {
     return Unit_instance;
   }), 1);
 }
+function app_vorratskammer_data_VorratsDatenbank$stableprop_getter() {
+  return app_vorratskammer_data_VorratsDatenbank$stable;
+}
 var app_vorratskammer_domain_RezeptFund_Gefunden$stable;
 var app_vorratskammer_domain_RezeptFund_KeinRezept$stable;
 function alsRezept(_this__u8e3s4, quelle) {
@@ -109604,6 +109644,9 @@ function Companion_getInstance_80() {
   if (Companion_instance_80 === VOID)
     new Companion_80();
   return Companion_instance_80;
+}
+function app_vorratskammer_domain_Verschluesselung$stableprop_getter() {
+  return app_vorratskammer_domain_Verschluesselung$stable;
 }
 function PasswortPruefung_OK_getInstance() {
   static_init_24();
@@ -126154,7 +126197,7 @@ function Dialog(titel, onSchliessen, fest, tag, knoepfe, inhalt, $composer, $cha
   var tag_0 = {_v: tag};
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(-246538721);
-  sourceInformation($composer_0, 'C(Dialog)P(5,3!1,4,2)235@10656L34,236@10759L288,242@11049L473,236@10725L797:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(Dialog)P(5,3!1,4,2)235@10656L34,236@10759L429,243@11190L669,236@10725L1134:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(titel) ? 4 : 2);
@@ -126203,15 +126246,15 @@ function Dialog(titel, onSchliessen, fest, tag, knoepfe, inhalt, $composer, $cha
     // Inline function 'kotlin.also' call
     tmp0_group[0] = onSchliessen;
     var schliessen = tmp0_group;
-    sourceInformationMarkerStart($composer_0, -700500097, 'CC(remember):Bausteine.kt#9igjgp');
+    sourceInformationMarkerStart($composer_0, -700499956, 'CC(remember):Bausteine.kt#9igjgp');
     var tmp0 = $composer_0;
     // Inline function 'androidx.compose.runtime.cache' call
-    var invalid = !!(!!(!!(($dirty & 7168) === 2048 | ($dirty & 14) === 4) | $composer_0.o1s(schliessen)) | ($dirty & 896) === 256);
+    var invalid = !!(!!(($dirty & 7168) === 2048 | $composer_0.o1s(schliessen)) | ($dirty & 896) === 256);
     // Inline function 'kotlin.let' call
     var it_0 = tmp0.i1s();
     var tmp_0;
     if (invalid || it_0 === Companion_getInstance_27().l1r_1) {
-      var value_0 = Dialog$lambda(tag_0, titel, fest_0, schliessen);
+      var value_0 = Dialog$lambda(tag_0, fest_0, schliessen);
       tmp0.j1s(value_0);
       tmp_0 = value_0;
     } else {
@@ -126255,7 +126298,7 @@ function Frage(text, ja, nein, tag, onNein, onJa, $composer, $changed, $default)
   var tag_0 = {_v: tag};
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(1949221648);
-  sourceInformation($composer_0, 'C(Frage)P(5!2,4,3)261@11734L71,261@11807L20,261@11703L124:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(Frage)P(5!2,4,3)266@12071L71,266@12144L20,266@12040L124:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(text) ? 4 : 2);
@@ -126281,7 +126324,7 @@ function Frage(text, ja, nein, tag, onNein, onJa, $composer, $changed, $default)
       tag_0._v = 'ja';
     }
     if (isTraceInProgress()) {
-      traceEventStart(1949221648, $dirty, -1, 'app.vorratskammer.ui.Frage (Bausteine.kt:261)');
+      traceEventStart(1949221648, $dirty, -1, 'app.vorratskammer.ui.Frage (Bausteine.kt:266)');
     }
     // Inline function 'kotlin.run' call
     var dispatchReceiver = rememberComposableLambda(-1819548247, true, Frage$lambda(nein_0, onNein, ja, tag_0, onJa), $composer_0, 54);
@@ -126334,7 +126377,7 @@ function Frage(text, ja, nein, tag, onNein, onJa, $composer, $changed, $default)
 function Hinweis(text, onOk, $composer, $changed) {
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(333272157);
-  sourceInformation($composer_0, 'C(Hinweis)P(1)264@11916L51,264@11969L20,264@11887L102:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(Hinweis)P(1)269@12253L51,269@12306L20,269@12224L102:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(text) ? 4 : 2);
@@ -126342,7 +126385,7 @@ function Hinweis(text, onOk, $composer, $changed) {
     $dirty = $dirty | ($composer_0.o1s(onOk) ? 32 : 16);
   if ($composer_0.q1s(!(($dirty & 19) === 18), $dirty & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(333272157, $dirty, -1, 'app.vorratskammer.ui.Hinweis (Bausteine.kt:264)');
+      traceEventStart(333272157, $dirty, -1, 'app.vorratskammer.ui.Hinweis (Bausteine.kt:269)');
     }
     // Inline function 'kotlin.run' call
     var dispatchReceiver = rememberComposableLambda(301947684, true, Hinweis$lambda(onOk), $composer_0, 54);
@@ -126395,7 +126438,7 @@ function Hinweis(text, onOk, $composer, $changed) {
 function Aktionen(titel, onSchliessen, aktionen, $composer, $changed) {
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(639437737);
-  sourceInformation($composer_0, 'C(Aktionen)P(2,1)269@12189L46,269@12237L153,269@12151L239:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(Aktionen)P(2,1)274@12526L46,274@12574L153,274@12488L239:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(titel) ? 4 : 2);
@@ -126405,7 +126448,7 @@ function Aktionen(titel, onSchliessen, aktionen, $composer, $changed) {
     $dirty = $dirty | ((($changed & 512) === 0 ? $composer_0.k1s(aktionen) : $composer_0.o1s(aktionen)) ? 256 : 128);
   if ($composer_0.q1s(!(($dirty & 147) === 146), $dirty & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(639437737, $dirty, -1, 'app.vorratskammer.ui.Aktionen (Bausteine.kt:269)');
+      traceEventStart(639437737, $dirty, -1, 'app.vorratskammer.ui.Aktionen (Bausteine.kt:274)');
     }
     // Inline function 'kotlin.run' call
     var dispatchReceiver = rememberComposableLambda(119185712, true, Aktionen$lambda(onSchliessen), $composer_0, 54);
@@ -126459,7 +126502,7 @@ function SeitenRahmen(titel, onZurueck, tag, aktion, inhalt, $composer, $changed
   var aktion_0 = {_v: aktion};
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(-1415383466);
-  sourceInformation($composer_0, 'C(SeitenRahmen)P(4,2,3)276@12610L46,276@12658L172,276@12606L224:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(SeitenRahmen)P(4,2,3)281@12947L46,281@12995L172,281@12943L224:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(titel) ? 4 : 2);
@@ -126478,7 +126521,7 @@ function SeitenRahmen(titel, onZurueck, tag, aktion, inhalt, $composer, $changed
       aktion_0._v = ComposableSingletons$BausteineKt_getInstance().t6j_1;
     }
     if (isTraceInProgress()) {
-      traceEventStart(-1415383466, $dirty, -1, 'app.vorratskammer.ui.SeitenRahmen (Bausteine.kt:275)');
+      traceEventStart(-1415383466, $dirty, -1, 'app.vorratskammer.ui.SeitenRahmen (Bausteine.kt:280)');
     }
     sourceInformationMarkerStart($composer_0, 1321126756, 'CC(remember):Bausteine.kt#9igjgp');
     var tmp0 = $composer_0;
@@ -126532,7 +126575,7 @@ function Kopf(titel, vorn, hinten, $composer, $changed, $default) {
   var hinten_0 = {_v: hinten};
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(740668350);
-  sourceInformation($composer_0, 'C(Kopf)P(1,2)284@12988L99,284@12948L139:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(Kopf)P(1,2)289@13325L99,289@13285L139:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ($composer_0.k1s(titel) ? 4 : 2);
@@ -126552,7 +126595,7 @@ function Kopf(titel, vorn, hinten, $composer, $changed, $default) {
       hinten_0._v = ComposableSingletons$BausteineKt_getInstance().v6j_1;
     }
     if (isTraceInProgress()) {
-      traceEventStart(740668350, $dirty, -1, 'app.vorratskammer.ui.Kopf (Bausteine.kt:284)');
+      traceEventStart(740668350, $dirty, -1, 'app.vorratskammer.ui.Kopf (Bausteine.kt:289)');
     }
     // Inline function 'kotlin.run' call
     var dispatchReceiver = rememberComposableLambda(1827823125, true, Kopf$lambda(vorn_0, hinten_0, titel), $composer_0, 54);
@@ -126588,7 +126631,7 @@ function Kopf(titel, vorn, hinten, $composer, $changed, $default) {
 function VerlassenFrage(navi, geaendert, $composer, $changed) {
   var $composer_0 = $composer;
   $composer_0 = $composer_0.v1r(34895337);
-  sourceInformation($composer_0, 'C(VerlassenFrage)P(1)293@13266L59,294@13353L126,294@13330L149:Bausteine.kt#ltobjv');
+  sourceInformation($composer_0, 'C(VerlassenFrage)P(1)298@13603L59,299@13690L126,299@13667L149:Bausteine.kt#ltobjv');
   var $dirty = $changed;
   if (($changed & 6) === 0)
     $dirty = $dirty | ((($changed & 8) === 0 ? $composer_0.k1s(navi) : $composer_0.o1s(navi)) ? 4 : 2);
@@ -126596,7 +126639,7 @@ function VerlassenFrage(navi, geaendert, $composer, $changed) {
     $dirty = $dirty | ($composer_0.o1s(geaendert) ? 32 : 16);
   if ($composer_0.q1s(!(($dirty & 19) === 18), $dirty & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(34895337, $dirty, -1, 'app.vorratskammer.ui.VerlassenFrage (Bausteine.kt:292)');
+      traceEventStart(34895337, $dirty, -1, 'app.vorratskammer.ui.VerlassenFrage (Bausteine.kt:297)');
     }
     sourceInformationMarkerStart($composer_0, -825317052, 'CC(remember):Bausteine.kt#9igjgp');
     // Inline function 'androidx.compose.runtime.cache' call
@@ -126633,7 +126676,7 @@ function VerlassenFrage(navi, geaendert, $composer, $changed) {
     DisposableEffect(Unit_instance, tmp1_group, $composer_0, 6);
     if (offen.z2()) {
       $composer_0.r1r(-825309438);
-      sourceInformation($composer_0, '298@13591L23,298@13616L38,298@13501L153');
+      sourceInformation($composer_0, '303@13928L23,303@13953L38,303@13838L153');
       sourceInformationMarkerStart($composer_0, -825306688, 'CC(remember):Bausteine.kt#9igjgp');
       // Inline function 'androidx.compose.runtime.cache' call
       var this_1 = $composer_0;
@@ -126720,7 +126763,7 @@ function ComposableSingletons$BausteineKt$lambda$_1654396662$lambda_1mdlvn($comp
   sourceInformation($composer_0, 'C:Bausteine.kt#ltobjv');
   if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(-1654396662, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-1654396662.<anonymous> (Bausteine.kt:275)');
+      traceEventStart(-1654396662, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-1654396662.<anonymous> (Bausteine.kt:280)');
     }
     if (isTraceInProgress()) {
       traceEventEnd();
@@ -126735,7 +126778,7 @@ function ComposableSingletons$BausteineKt$lambda$_1673207999$lambda_r7atvi($comp
   sourceInformation($composer_0, 'C:Bausteine.kt#ltobjv');
   if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(-1673207999, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-1673207999.<anonymous> (Bausteine.kt:283)');
+      traceEventStart(-1673207999, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-1673207999.<anonymous> (Bausteine.kt:288)');
     }
     if (isTraceInProgress()) {
       traceEventEnd();
@@ -126750,7 +126793,7 @@ function ComposableSingletons$BausteineKt$lambda$_476823620$lambda_v5c8u3($compo
   sourceInformation($composer_0, 'C:Bausteine.kt#ltobjv');
   if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
     if (isTraceInProgress()) {
-      traceEventStart(-476823620, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-476823620.<anonymous> (Bausteine.kt:283)');
+      traceEventStart(-476823620, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$BausteineKt.lambda$-476823620.<anonymous> (Bausteine.kt:288)');
     }
     if (isTraceInProgress()) {
       traceEventEnd();
@@ -128781,7 +128824,7 @@ function Dialog$lambda$lambda_0($schliessen) {
     return Unit_instance;
   };
 }
-function Dialog$lambda($tag, $titel, $fest, $schliessen) {
+function Dialog$lambda($tag, $fest, $schliessen) {
   return ($this$TagElement) => {
     var tmp0_safe_receiver = $tag._v;
     if (tmp0_safe_receiver == null)
@@ -128789,13 +128832,6 @@ function Dialog$lambda($tag, $titel, $fest, $schliessen) {
     else {
       // Inline function 'kotlin.let' call
       $this$TagElement.x3p('data-testid', tmp0_safe_receiver);
-    }
-    var tmp1_safe_receiver = $titel;
-    if (tmp1_safe_receiver == null)
-      null;
-    else {
-      // Inline function 'kotlin.let' call
-      $this$TagElement.x3p('aria-label', tmp1_safe_receiver);
     }
     $this$TagElement.x3p('tabindex', '-1');
     $this$TagElement.g3q('cancel', Dialog$lambda$lambda($schliessen));
@@ -128814,11 +128850,11 @@ function Dialog$lambda$lambda_1($this$Div) {
 function Dialog$lambda$lambda$lambda($it) {
   return ($this$H2, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C244@11118L8:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C245@11259L8:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1273889163, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:244)');
+        traceEventStart(1273889163, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:245)');
       }
       Text_1($it, $composer_0, 0);
       var tmp_0;
@@ -128841,11 +128877,11 @@ function Dialog$lambda$lambda$lambda_0($this$Div) {
 function Dialog$lambda$lambda$lambda_1($inhalt) {
   return ($this$Div, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C245@11172L8:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C246@11313L8:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-786839642, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:245)');
+        traceEventStart(-786839642, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:246)');
       }
       $inhalt($composer_0, 0);
       var tmp_0;
@@ -128868,11 +128904,11 @@ function Dialog$lambda$lambda$lambda_2($this$Div) {
 function Dialog$lambda$lambda$lambda_3($knoepfe) {
   return ($this$Div, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C246@11225L9:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C247@11366L9:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-980561123, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:246)');
+        traceEventStart(-980561123, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:247)');
       }
       $knoepfe($composer_0, 0);
       var tmp_0;
@@ -128891,11 +128927,11 @@ function Dialog$lambda$lambda$lambda_3($knoepfe) {
 function Dialog$lambda$lambda_2($titel, $inhalt, $knoepfe) {
   return ($this$Div, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C245@11147L21,245@11170L12,245@11143L39,246@11199L22,246@11223L13,246@11195L41:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C246@11288L21,246@11311L12,246@11284L39,247@11340L22,247@11364L13,247@11336L41:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(134597991, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous> (Bausteine.kt:244)');
+        traceEventStart(134597991, $changed, -1, 'app.vorratskammer.ui.Dialog.<anonymous>.<anonymous> (Bausteine.kt:245)');
       }
       var tmp0_safe_receiver = $titel;
       if (tmp0_safe_receiver == null) {
@@ -128903,7 +128939,7 @@ function Dialog$lambda$lambda_2($titel, $inhalt, $knoepfe) {
         $composer_0.s1r();
       } else {
         $composer_0.r1r(-1690683036);
-        sourceInformation($composer_0, '*244@11116L12,244@11113L15');
+        sourceInformation($composer_0, '*245@11257L12,245@11254L15');
         // Inline function 'kotlin.let' call
         // Inline function 'kotlin.run' call
         var dispatchReceiver = rememberComposableLambda(1273889163, true, Dialog$lambda$lambda$lambda(tmp0_safe_receiver), $composer_0, 54);
@@ -129011,10 +129047,24 @@ function Dialog$lambda$lambda_3($this_TagElement) {
     return new Dialog$$inlined$run$1$4$1(d);
   };
 }
+function Dialog$lambda$lambda_4($titel, $this_TagElement) {
+  return ($this$DisposableEffect) => {
+    var tmp;
+    if (!($titel == null)) {
+      $this_TagElement.w3p($this$DisposableEffect).setAttribute('aria-label', $titel);
+      tmp = Unit_instance;
+    } else {
+      $this_TagElement.w3p($this$DisposableEffect).removeAttribute('aria-label');
+      tmp = Unit_instance;
+    }
+    // Inline function 'androidx.compose.runtime.DisposableEffectScope.onDispose' call
+    return new Dialog$$inlined$run$1$5$1();
+  };
+}
 function Dialog$lambda_0($titel, $inhalt, $knoepfe) {
   return ($this$TagElement, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C243@11063L21,243@11086L160,243@11059L187,248@11278L238,248@11255L261:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C244@11204L21,244@11227L160,244@11200L187,249@11419L238,249@11396L261,256@11690L163,256@11666L187:Bausteine.kt#ltobjv');
     var $dirty = $changed;
     var tmp;
     if (($changed & 6) === 0) {
@@ -129024,7 +129074,7 @@ function Dialog$lambda_0($titel, $inhalt, $knoepfe) {
     var tmp_0;
     if ($composer_0.q1s(!(($dirty & 19) === 18), $dirty & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(921744744, $dirty, -1, 'app.vorratskammer.ui.Dialog.<anonymous> (Bausteine.kt:243)');
+        traceEventStart(921744744, $dirty, -1, 'app.vorratskammer.ui.Dialog.<anonymous> (Bausteine.kt:244)');
       }
       sourceInformationMarkerStart($composer_0, 1033436477, 'CC(remember):Bausteine.kt#9igjgp');
       // Inline function 'androidx.compose.runtime.cache' call
@@ -129074,12 +129124,28 @@ function Dialog$lambda_0($titel, $inhalt, $knoepfe) {
       var tmp1_group = tmp_3;
       sourceInformationMarkerEnd($composer_0);
       DisposableEffect(Unit_instance, tmp1_group, $composer_0, 6);
+      sourceInformationMarkerStart($composer_0, 1033452171, 'CC(remember):Bausteine.kt#9igjgp');
+      // Inline function 'androidx.compose.runtime.cache' call
+      var invalid_1 = !!($composer_0.k1s($titel) | (($dirty & 14) === 4 || (!(($dirty & 8) === 0) && $composer_0.o1s($this$TagElement))));
+      // Inline function 'kotlin.let' call
+      var it_2 = $composer_0.i1s();
       var tmp_4;
+      if (invalid_1 || it_2 === Companion_getInstance_27().l1r_1) {
+        var value_2 = Dialog$lambda$lambda_4($titel, $this$TagElement);
+        $composer_0.j1s(value_2);
+        tmp_4 = value_2;
+      } else {
+        tmp_4 = it_2;
+      }
+      var tmp2_group = tmp_4;
+      sourceInformationMarkerEnd($composer_0);
+      DisposableEffect($titel, tmp2_group, $composer_0, 0);
+      var tmp_5;
       if (isTraceInProgress()) {
         traceEventEnd();
-        tmp_4 = Unit_instance;
+        tmp_5 = Unit_instance;
       }
-      tmp_0 = tmp_4;
+      tmp_0 = tmp_5;
     } else {
       $composer_0.b1s();
       tmp_0 = Unit_instance;
@@ -129096,11 +129162,11 @@ function Dialog$lambda_1($titel, $onSchliessen, $fest, $tag, $knoepfe, $inhalt, 
 function Frage$lambda($nein, $onNein, $ja, $tag, $onJa) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C261@11736L29,261@11767L36:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C266@12073L29,266@12104L36:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-1819548247, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous> (Bausteine.kt:261)');
+        traceEventStart(-1819548247, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous> (Bausteine.kt:266)');
       }
       var tmp_0 = $nein._v;
       Knopf(tmp_0, null, false, null, null, $onNein, $composer_0, 0, 30);
@@ -129122,11 +129188,11 @@ function Frage$lambda($nein, $onNein, $ja, $tag, $onJa) {
 function Frage$lambda$lambda($text) {
   return ($this$P, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C261@11813L10:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C266@12150L10:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1024173832, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous>.<anonymous> (Bausteine.kt:261)');
+        traceEventStart(1024173832, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous>.<anonymous> (Bausteine.kt:266)');
       }
       Text_1($text, $composer_0, 0);
       var tmp_0;
@@ -129145,11 +129211,11 @@ function Frage$lambda$lambda($text) {
 function Frage$lambda_0($text) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C261@11811L14,261@11809L16:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C266@12148L14,266@12146L16:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1834332906, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous> (Bausteine.kt:261)');
+        traceEventStart(1834332906, $changed, -1, 'app.vorratskammer.ui.Frage.<anonymous> (Bausteine.kt:266)');
       }
       // Inline function 'kotlin.run' call
       var dispatchReceiver = rememberComposableLambda(1024173832, true, Frage$lambda$lambda($text), $composer_0, 54);
@@ -129191,11 +129257,11 @@ function Frage$lambda_1($text, $ja, $nein, $tag, $onNein, $onJa, $$changed, $$de
 function Hinweis$lambda($onOk) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C264@11918L47:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C269@12255L47:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(301947684, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous> (Bausteine.kt:264)');
+        traceEventStart(301947684, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous> (Bausteine.kt:269)');
       }
       Knopf('OK', null, false, 'hinweis_ok', null, $onOk, $composer_0, 3078, 22);
       var tmp_0;
@@ -129214,11 +129280,11 @@ function Hinweis$lambda($onOk) {
 function Hinweis$lambda$lambda($text) {
   return ($this$P, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C264@11975L10:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C269@12312L10:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(554200421, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous>.<anonymous> (Bausteine.kt:264)');
+        traceEventStart(554200421, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous>.<anonymous> (Bausteine.kt:269)');
       }
       Text_1($text, $composer_0, 0);
       var tmp_0;
@@ -129237,11 +129303,11 @@ function Hinweis$lambda$lambda($text) {
 function Hinweis$lambda_0($text) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C264@11973L14,264@11971L16:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C269@12310L14,269@12308L16:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1240479299, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous> (Bausteine.kt:264)');
+        traceEventStart(1240479299, $changed, -1, 'app.vorratskammer.ui.Hinweis.<anonymous> (Bausteine.kt:269)');
       }
       // Inline function 'kotlin.run' call
       var dispatchReceiver = rememberComposableLambda(554200421, true, Hinweis$lambda$lambda($text), $composer_0, 54);
@@ -129283,11 +129349,11 @@ function Hinweis$lambda_1($text, $onOk, $$changed) {
 function Aktionen$lambda($onSchliessen) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C269@12191L42:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C274@12528L42:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(119185712, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous> (Bausteine.kt:269)');
+        traceEventStart(119185712, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous> (Bausteine.kt:274)');
       }
       Knopf('Abbrechen', null, false, null, null, $onSchliessen, $composer_0, 6, 30);
       var tmp_0;
@@ -129321,11 +129387,11 @@ function Aktionen$lambda$lambda($onSchliessen, $tu) {
 function Aktionen$lambda$lambda_0($text) {
   return ($this$Button, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C270@12370L10:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C275@12707L10:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-1103676772, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:270)');
+        traceEventStart(-1103676772, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous>.<anonymous>.<anonymous> (Bausteine.kt:275)');
       }
       Text_1($text, $composer_0, 0);
       var tmp_0;
@@ -129344,11 +129410,11 @@ function Aktionen$lambda$lambda_0($text) {
 function Aktionen$lambda_0($aktionen, $onSchliessen) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C*270@12287L79,270@12368L14,270@12280L102:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C*275@12624L79,275@12705L14,275@12617L102:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-409179889, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous> (Bausteine.kt:270)');
+        traceEventStart(-409179889, $changed, -1, 'app.vorratskammer.ui.Aktionen.<anonymous> (Bausteine.kt:275)');
       }
       // Inline function 'kotlin.collections.forEach' call
       var _iterator__ex2g4s = $aktionen.p1();
@@ -129419,11 +129485,11 @@ function SeitenRahmen$lambda($tag) {
 function SeitenRahmen$lambda$lambda($onZurueck) {
   return ($composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C277@12682L74:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C282@13019L74:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 3) === 2), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(487091727, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous>.<anonymous> (Bausteine.kt:277)');
+        traceEventStart(487091727, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous>.<anonymous> (Bausteine.kt:282)');
       }
       SymbolKnopf('ic_zurueck', 'Zur\xFCck', null, 'zurueck', $onZurueck, $composer_0, 3126, 4);
       var tmp_0;
@@ -129446,11 +129512,11 @@ function SeitenRahmen$lambda$lambda_0($this$Div) {
 function SeitenRahmen$lambda$lambda_1($inhalt) {
   return ($this$Div, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C278@12814L8:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C283@13151L8:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-1601787176, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous>.<anonymous> (Bausteine.kt:278)');
+        traceEventStart(-1601787176, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous>.<anonymous> (Bausteine.kt:283)');
       }
       $inhalt($composer_0, 0);
       var tmp_0;
@@ -129469,11 +129535,11 @@ function SeitenRahmen$lambda$lambda_1($inhalt) {
 function SeitenRahmen$lambda_0($titel, $aktion, $onZurueck, $inhalt) {
   return ($this$Div, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C277@12680L78,277@12668L99,278@12780L30,278@12812L12,278@12776L48:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C282@13017L78,282@13005L99,283@13117L30,283@13149L12,283@13113L48:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1291029943, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous> (Bausteine.kt:277)');
+        traceEventStart(1291029943, $changed, -1, 'app.vorratskammer.ui.SeitenRahmen.<anonymous> (Bausteine.kt:282)');
       }
       // Inline function 'kotlin.run' call
       var dispatchReceiver = rememberComposableLambda(487091727, true, SeitenRahmen$lambda$lambda($onZurueck), $composer_0, 54);
@@ -129547,11 +129613,11 @@ function SeitenRahmen$lambda_1($titel, $onZurueck, $tag, $aktion, $inhalt, $$cha
 function Kopf$lambda$lambda($titel) {
   return ($this$TagElement, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C286@13051L11:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C291@13388L11:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(-275525730, $changed, -1, 'app.vorratskammer.ui.Kopf.<anonymous>.<anonymous> (Bausteine.kt:286)');
+        traceEventStart(-275525730, $changed, -1, 'app.vorratskammer.ui.Kopf.<anonymous>.<anonymous> (Bausteine.kt:291)');
       }
       Text_1($titel, $composer_0, 0);
       var tmp_0;
@@ -129570,11 +129636,11 @@ function Kopf$lambda$lambda($titel) {
 function Kopf$lambda($vorn, $hinten, $titel) {
   return ($this$TagElement, $composer, $changed) => {
     var $composer_0 = $composer;
-    sourceInformation($composer_0, 'C285@12998L6,286@13049L15,286@13013L51,287@13073L8:Bausteine.kt#ltobjv');
+    sourceInformation($composer_0, 'C290@13335L6,291@13386L15,291@13350L51,292@13410L8:Bausteine.kt#ltobjv');
     var tmp;
     if ($composer_0.q1s(!(($changed & 17) === 16), $changed & 1)) {
       if (isTraceInProgress()) {
-        traceEventStart(1827823125, $changed, -1, 'app.vorratskammer.ui.Kopf.<anonymous> (Bausteine.kt:285)');
+        traceEventStart(1827823125, $changed, -1, 'app.vorratskammer.ui.Kopf.<anonymous> (Bausteine.kt:290)');
       }
       $vorn._v($composer_0, 0);
       // Inline function 'kotlin.run' call
@@ -130450,7 +130516,7 @@ function ComposableSingletons$EinstellungenSeiteKt$lambda$_1239187270$lambda_ok6
     if (isTraceInProgress()) {
       traceEventStart(-1239187270, $changed, -1, 'app.vorratskammer.ui.ComposableSingletons$EinstellungenSeiteKt.lambda$-1239187270.<anonymous> (EinstellungenSeite.kt:70)');
     }
-    Text_1('Version 0.1.0', $composer_0, 0);
+    Text_1('Version 0.1.1', $composer_0, 0);
     if (isTraceInProgress()) {
       traceEventEnd();
     }
@@ -131217,7 +131283,7 @@ function EinstellungenSeite$lambda_9($c, $e, $vm, $z$delegate, $stamm$delegate, 
       if (isTraceInProgress()) {
         traceEventStart(1574308380, $changed, -1, 'app.vorratskammer.ui.EinstellungenSeite.<anonymous> (EinstellungenSeite.kt:36)');
       }
-      SicherungGruppe($c, $composer_0, app_vorratskammer_AppContainer$stableprop_getter());
+      SicherungGruppe($c, $composer_0, 0);
       // Inline function 'kotlin.run' call
       var dispatchReceiver = rememberComposableLambda(1679789299, true, EinstellungenSeite$lambda$lambda($e, $vm), $composer_0, 54);
       // Inline function 'androidx.compose.runtime.remember' call
@@ -137741,6 +137807,9 @@ function BonDialog$lambda_1($stand, $vm, $$changed) {
   };
 }
 var android_content_Context$stable;
+function android_content_Context$stableprop_getter() {
+  return android_content_Context$stable;
+}
 var android_net_Uri$stable;
 var androidx_datastore_preferences_core_Preferences_Key$stable;
 var androidx_datastore_preferences_core_Preferences$stable;
@@ -138035,6 +138104,9 @@ function Companion_getInstance_87() {
 function java_time_LocalDate$stableprop_getter() {
   return java_time_LocalDate$stable;
 }
+function java_time_Clock$stableprop_getter() {
+  return java_time_Clock$stable;
+}
 function DayOfWeek_MONDAY_getInstance() {
   static_init_29();
   return DayOfWeek_MONDAY_instance;
@@ -138147,8 +138219,8 @@ initMetadataForInterface(KtList, 'List', VOID, VOID, [Collection]);
 initMetadataForInterface(Entry, 'Entry');
 initMetadataForInterface(KtMap, 'Map');
 initMetadataForInterface(MutableIterable, 'MutableIterable');
-initMetadataForInterface(KtMutableSet, 'MutableSet', VOID, VOID, [KtSet, MutableIterable, Collection]);
-initMetadataForInterface(KtMutableList, 'MutableList', VOID, VOID, [KtList, MutableIterable, Collection]);
+initMetadataForInterface(KtMutableSet, 'MutableSet', VOID, VOID, [KtSet, Collection, MutableIterable]);
+initMetadataForInterface(KtMutableList, 'MutableList', VOID, VOID, [KtList, Collection, MutableIterable]);
 initMetadataForInterface(MutableEntry, 'MutableEntry', VOID, VOID, [Entry]);
 initMetadataForInterface(KtMutableMap, 'MutableMap', VOID, VOID, [KtMap]);
 initMetadataForCompanion(Companion_0);
@@ -138170,7 +138242,7 @@ initMetadataForObject(OtherLowercase, 'OtherLowercase');
 initMetadataForInterface(Comparator, 'Comparator');
 initMetadataForObject(Unit, 'Unit');
 initMetadataForClass(AbstractCollection, 'AbstractCollection', VOID, VOID, [Collection]);
-initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, VOID, [MutableIterable, Collection]);
+initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, VOID, [Collection, MutableIterable]);
 initMetadataForClass(IteratorImpl, 'IteratorImpl');
 initMetadataForClass(ListIteratorImpl, 'ListIteratorImpl');
 initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, VOID, [KtMutableList]);
@@ -138183,7 +138255,7 @@ initMetadataForCompanion(Companion_2);
 initMetadataForClass(ArrayList, 'ArrayList', ArrayList.i2, VOID, [KtMutableList, RandomAccess]);
 initMetadataForClass(HashMap, 'HashMap', HashMap.p8, VOID, [KtMutableMap]);
 initMetadataForClass(HashMapKeys, 'HashMapKeys', VOID, VOID, [KtMutableSet]);
-initMetadataForClass(HashMapValues, 'HashMapValues', VOID, VOID, [MutableIterable, Collection]);
+initMetadataForClass(HashMapValues, 'HashMapValues', VOID, VOID, [Collection, MutableIterable]);
 initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, VOID, [KtMutableSet]);
 initMetadataForClass(HashMapEntrySet, 'HashMapEntrySet');
 initMetadataForClass(HashMapKeysDefault$iterator$1);
@@ -138476,10 +138548,10 @@ initMetadataForClass(Segment, 'Segment', VOID, VOID, [NotCompleted]);
 initMetadataForClass(ChannelSegment, 'ChannelSegment');
 initMetadataForClass(SendBroadcast, 'SendBroadcast', VOID, VOID, [Waiter]);
 initMetadataForClass(BufferedChannelIterator, 'BufferedChannelIterator', VOID, VOID, [Waiter], [0, 3]);
-initMetadataForInterface(SendChannel, 'SendChannel', VOID, VOID, VOID, [1]);
 initMetadataForInterface(ReceiveChannel, 'ReceiveChannel', VOID, VOID, VOID, [0]);
+initMetadataForInterface(SendChannel, 'SendChannel', VOID, VOID, VOID, [1]);
 protoOf(BufferedChannel).o1d = close$default;
-initMetadataForClass(BufferedChannel, 'BufferedChannel', VOID, VOID, [SendChannel, ReceiveChannel], [1, 4, 0, 3]);
+initMetadataForClass(BufferedChannel, 'BufferedChannel', VOID, VOID, [ReceiveChannel, SendChannel], [1, 4, 0, 3]);
 initMetadataForClass(WaiterEB, 'WaiterEB');
 initMetadataForClass(ReceiveCatching, 'ReceiveCatching', VOID, VOID, [Waiter]);
 initMetadataForObject(Factory, 'Factory');
@@ -138490,7 +138562,7 @@ initMetadataForClass(ChannelResult, 'ChannelResult');
 initMetadataForClass(ClosedSendChannelException, 'ClosedSendChannelException');
 initMetadataForClass(ClosedReceiveChannelException, 'ClosedReceiveChannelException');
 protoOf(ChannelCoroutine).o1d = close$default;
-initMetadataForClass(ChannelCoroutine, 'ChannelCoroutine', VOID, VOID, [SendChannel, ReceiveChannel], [1, 0]);
+initMetadataForClass(ChannelCoroutine, 'ChannelCoroutine', VOID, VOID, [ReceiveChannel, SendChannel], [1, 0]);
 initMetadataForClass(ConflatedBufferedChannel, 'ConflatedBufferedChannel', VOID, VOID, VOID, [1, 0]);
 initMetadataForClass(ProducerCoroutine, 'ProducerCoroutine', VOID, VOID, [SendChannel], [1, 0]);
 initMetadataForClass(AbstractFlow, 'AbstractFlow', VOID, VOID, VOID, [1]);
@@ -138513,7 +138585,7 @@ initMetadataForClass(StartedLazily, 'StartedLazily', StartedLazily);
 initMetadataForClass(StartedWhileSubscribed, 'StartedWhileSubscribed');
 initMetadataForInterface(StateFlow, 'StateFlow', VOID, VOID, VOID, [1]);
 protoOf(StateFlowImpl).q1g = fuse$default;
-initMetadataForClass(StateFlowImpl, 'StateFlowImpl', VOID, VOID, [StateFlow, FlowCollector, FusibleFlow], [1]);
+initMetadataForClass(StateFlowImpl, 'StateFlowImpl', VOID, VOID, [FlowCollector, StateFlow, FusibleFlow], [1]);
 initMetadataForClass(StateFlowSlot, 'StateFlowSlot', StateFlowSlot, VOID, VOID, [0]);
 initMetadataForClass(SubscriptionCountStateFlow, 'SubscriptionCountStateFlow', VOID, VOID, [StateFlow], [1]);
 protoOf(ChannelFlow).q1g = fuse$default;
@@ -138859,14 +138931,14 @@ initMetadataForClass(releaseMovableGroup$movableContentRecomposeScopeOwner$1, VO
 initMetadataForClass(OpIterator_0, 'OpIterator');
 initMetadataForClass(Operations_0, 'Operations', Operations_0);
 initMetadataForClass(AbstractListIterator, 'AbstractListIterator');
-initMetadataForClass(AbstractPersistentList, 'AbstractPersistentList', VOID, VOID, [KtList, Collection]);
+initMetadataForClass(AbstractPersistentList, 'AbstractPersistentList', VOID, VOID, [Collection, KtList]);
 initMetadataForClass(BufferIterator, 'BufferIterator');
-initMetadataForClass(PersistentVector, 'PersistentVector', VOID, VOID, [KtList, Collection]);
-initMetadataForClass(PersistentVectorBuilder, 'PersistentVectorBuilder', VOID, VOID, [MutableIterable, KtMutableList, Collection]);
+initMetadataForClass(PersistentVector, 'PersistentVector', VOID, VOID, [Collection, KtList]);
+initMetadataForClass(PersistentVectorBuilder, 'PersistentVectorBuilder', VOID, VOID, [KtMutableList, Collection, MutableIterable]);
 initMetadataForClass(PersistentVectorIterator, 'PersistentVectorIterator');
 initMetadataForClass(PersistentVectorMutableIterator, 'PersistentVectorMutableIterator');
 initMetadataForCompanion(Companion_36);
-initMetadataForClass(SmallPersistentVector, 'SmallPersistentVector', VOID, VOID, [KtList, Collection]);
+initMetadataForClass(SmallPersistentVector, 'SmallPersistentVector', VOID, VOID, [Collection, KtList]);
 initMetadataForClass(TrieIterator, 'TrieIterator');
 initMetadataForClass(ObjectRef, 'ObjectRef');
 initMetadataForCompanion(Companion_37);
@@ -138884,16 +138956,16 @@ initMetadataForClass(MutableMapEntry, 'MutableMapEntry', VOID, VOID, [MutableEnt
 initMetadataForClass(AbstractMapBuilderEntries, 'AbstractMapBuilderEntries');
 initMetadataForClass(PersistentHashMapBuilderEntries, 'PersistentHashMapBuilderEntries');
 initMetadataForClass(PersistentHashMapBuilderKeys, 'PersistentHashMapBuilderKeys', VOID, VOID, [KtMutableSet]);
-initMetadataForClass(PersistentHashMapBuilderValues, 'PersistentHashMapBuilderValues', VOID, VOID, [MutableIterable, Collection]);
+initMetadataForClass(PersistentHashMapBuilderValues, 'PersistentHashMapBuilderValues', VOID, VOID, [Collection, MutableIterable]);
 initMetadataForClass(PersistentHashMapKeysIterator, 'PersistentHashMapKeysIterator');
 initMetadataForClass(PersistentHashMapValuesIterator, 'PersistentHashMapValuesIterator');
 initMetadataForClass(PersistentHashMapEntriesIterator, 'PersistentHashMapEntriesIterator');
 initMetadataForClass(TrieNodeKeysIterator, 'TrieNodeKeysIterator', TrieNodeKeysIterator);
 initMetadataForClass(TrieNodeValuesIterator, 'TrieNodeValuesIterator', TrieNodeValuesIterator);
 initMetadataForClass(TrieNodeEntriesIterator, 'TrieNodeEntriesIterator', TrieNodeEntriesIterator);
-initMetadataForClass(PersistentHashMapKeys, 'PersistentHashMapKeys', VOID, VOID, [KtSet, Collection]);
+initMetadataForClass(PersistentHashMapKeys, 'PersistentHashMapKeys', VOID, VOID, [Collection, KtSet]);
 initMetadataForClass(PersistentHashMapValues, 'PersistentHashMapValues', VOID, VOID, [Collection]);
-initMetadataForClass(PersistentHashMapEntries, 'PersistentHashMapEntries', VOID, VOID, [KtSet, Collection]);
+initMetadataForClass(PersistentHashMapEntries, 'PersistentHashMapEntries', VOID, VOID, [Collection, KtSet]);
 initMetadataForClass(ModificationResult, 'ModificationResult');
 initMetadataForCompanion(Companion_38);
 initMetadataForClass(TrieNode, 'TrieNode');
@@ -139533,6 +139605,7 @@ initMetadataForClass(Feld$$inlined$run$1$5$2$1$1);
 initMetadataForClass(AuswahlFeld$$inlined$run$1$5$1$1$1);
 initMetadataForClass(DatumFeld$$inlined$run$1$2$5$1$1$1);
 initMetadataForClass(Dialog$$inlined$run$1$4$1);
+initMetadataForClass(Dialog$$inlined$run$1$5$1);
 initMetadataForClass(VerlassenFrage$$inlined$cache$1$2);
 initMetadataForClass(Stamm, 'Stamm');
 initMetadataForObject(ComposableSingletons$EinstellungenSeiteKt, 'ComposableSingletons$EinstellungenSeiteKt');
@@ -140143,7 +140216,6 @@ app_vorratskammer_domain_Filterergebnis$stable = 8;
 app_vorratskammer_domain_Verknuepfer$stable = 0;
 app_vorratskammer_ui_T$stable = 0;
 T_instance = new T();
-app_vorratskammer_AppContainer$stable = 8;
 Companion_instance_73 = new Companion_73();
 Laedt_instance = new Laedt();
 Installieren_instance = new Installieren();
